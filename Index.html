@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrandStudios.AI — Enterprise Creative Operating System</title>
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+    <style>
+        :root {
+            /* Palette: Swiss Tech */
+            --canvas: #ffffff;
+            --canvas-subtle: #f5f5f7;
+            --navy: #0F1218;
+            --navy-light: #1A1E26;
+            --orange: #FF4F00;
+            /* International Orange */
+            --border: #E1E1E4;
+            --border-dark: #2F333A;
+
+            --text-primary: #0F1218;
+            --text-secondary: #6B7280;
+            --text-tertiary: #9CA3AF;
+
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+
+            --grid-gap: 24px;
+            --container-width: 1440px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--canvas);
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- System UI --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+            z-index: 2000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: var(--orange);
+            width: 0%;
+            transform: translate3d(0, 0, 0);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--navy);
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        /* --- Sections --- */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 160px 40px;
+            position: relative;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Typography --- */
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .eyebrow::before {
+            content: '●';
+            color: var(--orange);
+            font-size: 0.6em;
+        }
+
+        .display {
+            font-family: var(--sans);
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            color: var(--navy);
+        }
+
+        .display em {
+            color: var(--text-secondary);
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        .display br {
+            display: block;
+            content: "";
+            margin-top: 0;
+        }
+
+        .headline {
+            font-family: var(--sans);
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--navy);
+            margin-bottom: 40px;
+            font-weight: 600;
+            max-width: 90%;
+        }
+
+        .headline em {
+            font-style: normal;
+            color: var(--orange);
+        }
+
+        .body-xl {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            color: var(--navy);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .body-lg {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* --- Grid & Panels --- */
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--grid-gap);
+            align-items: start;
+            border-top: 1px solid var(--border);
+            padding-top: 40px;
+        }
+
+        .split.mt-80 {
+            border-top: 1px solid transparent;
+            /* Override for hero */
+        }
+
+        .panel {
+            background: var(--canvas);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 0;
+            transition: border-color 0.3s ease;
+        }
+
+        .panel:hover {
+            border-color: var(--orange);
+        }
+
+        .dark-panel {
+            background: var(--navy);
+            color: white;
+            padding: 40px;
+            border-radius: 0;
+            position: relative;
+        }
+
+        .status-tag {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            /* Default */
+            border-radius: 4px;
+            /* Tech pill */
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+        }
+
+        /* --- Custom UI --- */
+        .fidelity-os {
+            background: var(--navy);
+            color: white;
+            padding: 40px;
+            border-radius: 0;
+            border: 1px solid var(--border-dark);
+        }
+
+        .fidelity-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 100px;
+            gap: 24px;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: var(--mono);
+            font-size: 0.75rem;
+        }
+
+        .fidelity-bar-bg {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 100%;
+            position: relative;
+        }
+
+        .fidelity-fill {
+            position: absolute;
+            height: 100%;
+            background: #34d399;
+        }
+
+        .fidelity-fill.warn {
+            background: var(--orange);
+        }
+
+        .matrix {
+            font-family: var(--sans);
+            width: 100%;
+            border-top: 1px solid var(--navy);
+        }
+
+        .matrix-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .matrix-header {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            padding: 24px 16px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .matrix-cell {
+            padding: 24px 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .matrix-cell.os {
+            background: var(--canvas-subtle);
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .matrix-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .matrix-tag {
+            font-family: var(--sans);
+            font-size: 0.6rem;
+            padding: 4px 8px;
+            background: #e5e7eb;
+            border-radius: 100px;
+            color: var(--navy);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* --- Slide 9: Orchestration Diagram --- */
+        .orchestration-hub {
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .hub-master {
+            background: var(--navy);
+            color: white;
+            padding: 32px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            border: 1px solid var(--navy);
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px -10px rgba(15, 18, 24, 0.3);
+        }
+
+        /* Vertical connector from Master */
+        .hub-master::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            width: 2px;
+            height: 40px;
+            background: var(--navy);
+        }
+
+        .hub-master h3 {
+            font-family: var(--sans);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .hub-master p {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.6;
+            margin-top: 8px;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 40px;
+            row-gap: 24px;
+            position: relative;
+        }
+
+        /* Central Spine */
+        .hub-grid::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            bottom: 27px;
+            left: 50%;
+            width: 2px;
+            background: var(--navy);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .hub-item {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 24px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.2s ease;
+        }
+
+        /* Horizontal Connectors */
+        .hub-item:not(.channel-node)::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background: var(--navy);
+            z-index: -1;
+        }
+
+        /* Left Column Connectors */
+        .hub-item:nth-child(2n+1):not(.channel-node)::after {
+            right: -20px;
+        }
+
+        /* Right Column Connectors */
+        .hub-item:nth-child(2n):not(.channel-node)::after {
+            left: -20px;
+        }
+
+        .hub-item:hover {
+            border-color: var(--orange);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .hub-item h5 {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .hub-item p {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .hub-item.channel-node {
+            grid-column: span 2;
+            margin-top: 0;
+            background: var(--canvas-subtle);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        /* Channel Node Top Connector */
+        .hub-item.channel-node::before {
+            content: '';
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            width: 2px;
+            height: 24px;
+            background: var(--navy);
+        }
+
+        /* --- Slide Footer --- */
+        .slide-footer {
+            position: absolute;
+            bottom: 32px;
+            left: 40px;
+            right: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: var(--text-tertiary);
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-reveal].active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .split {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .slide {
+                padding: 120px 24px;
+            }
+
+            .display {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <nav>
+        <div class="logo">BrandStudios<span>.AI</span></div>
+        <div class="status-tag" style="color: var(--navy); border-color: var(--navy); background: white;">Enterprise
+            Deployment: JAN_2026</div>
+    </nav>
+
+    <!-- Slide 1: Hero -->
+    <section class="slide">
+        <div class="container">
+            <span class="eyebrow" data-reveal>Enterprise Creative Operating System</span>
+            <h1 class="display" data-reveal>The operating system<br>for enterprise <em>brand creative</em></h1>
+            <div class="split mt-80" style="margin-top: 64px;">
+                <p class="body-xl" data-reveal>BrandStudios.AI connects tools, centralizes brand truth, and embeds
+                    senior human
+                    judgment into AI-powered workflows — so creative scale increases coherence, not risk.</p>
+                <div style="text-align: right; opacity: 0.1;" data-reveal>
+                    <div class="logo" style="font-size: 4rem">BrandStudios<span>.AI</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: Problem -->
+    <section class="slide" style="background: var(--navy); color: white;">
+        <div class="container">
+            <div class="split">
+                <div data-reveal>
+                    <span class="eyebrow" style="color: var(--orange);">The Market Reality</span>
+                    <h2 class="headline" style="color: white;">The Market Problem:<br><em>Systemic Drift</em></h2>
+                    <p class="body-xl" style="color: rgba(255,255,255,0.9); margin-bottom: 32px;">Enterprise marketing
+                        has crossed
+                        a structural threshold. Content volume has exploded, but judgment has not scaled.</p>
+                    <p class="body-lg" style="color: rgba(255,255,255,0.5); margin-bottom: 48px;">Most AI systems
+                        optimize for
+                        speed and cost. They execute without memory and without taste.</p>
+
+                    <div style="border-left: 2px solid var(--orange); padding: 8px 0 8px 32px; margin-bottom: 48px;">
+                        <h4
+                            style="font-family: var(--mono); font-size: 0.75rem; color: var(--orange); letter-spacing: 0.1em; margin-bottom: 16px;">
+                            THE EROSION PATTERN:</h4>
+                        <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">Brands look active but feel thinner.
+                            Performance
+                            metrics rise while distinctiveness falls. Creative quality varies across teams, agencies,
+                            and markets.</p>
+                    </div>
+
+                    <p style="font-size: 1.6rem; font-style: italic; color: rgba(255,255,255,0.9); line-height: 1.5;">
+                        This is no longer a marketing issue. It is a risk to brand value.<br><br>
+                        This is not a technology decision. It is a leadership decision about who controls brand meaning
+                        at scale.
+                    </p>
+                </div>
+                <div class="dark-panel"
+                    style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);" data-reveal>
+                    <div class="status-tag"
+                        style="margin-bottom: 32px; color: var(--orange); border-color: var(--orange);">System
+                        Gaps Detected</div>
+                    <div style="display: grid; gap: 32px;">
+                        <div>
+                            <h4
+                                style="font-family: var(--mono); font-size: 0.7rem; color: var(--orange); margin-bottom: 12px;">
+                                More
+                                Generators</h4>
+                            <p style="font-size: 1rem; opacity: 0.8; line-height: 1.6;">Increase volume. They don't
+                                centralize truth
+                                or enforce enterprise judgment.</p>
+                        </div>
+                        <div style="padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);">
+                            <h4
+                                style="font-family: var(--mono); font-size: 0.7rem; color: var(--orange); margin-bottom: 12px;">
+                                More
+                                Workflow</h4>
+                            <p style="font-size: 1rem; opacity: 0.8; line-height: 1.6;">Moves tasks. It doesn't measure
+                                brand-grade
+                                quality or contain drift.</p>
+                        </div>
+                        <div style="padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);">
+                            <h4
+                                style="font-family: var(--mono); font-size: 0.7rem; color: var(--orange); margin-bottom: 12px;">
+                                More
+                                Guidelines</h4>
+                            <p style="font-size: 1rem; opacity: 0.8; line-height: 1.6;">Explain intent. They don't
+                                operate at speed
+                                across teams, markets, and agencies.</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 1.8rem; color: #fff; margin-top: 56px; line-height: 1.3;">
+                        Tools create content. Enterprises need a system that governs what ships.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: MARKET_02</span><span>02</span></div>
+    </section>
+
+    <!-- Slide 3: Operating Layer -->
+    <section class="slide">
+        <div class="container">
+            <div class="split">
+                <div data-reveal>
+                    <span class="eyebrow">What BrandStudios.AI Is</span>
+                    <h2 class="headline" style="font-size: clamp(2.8rem, 5.5vw, 5rem);"><em>The Human Intelligence</em>
+                        Operating
+                        Layer</h2>
+                    <h3 style="font-size: 2rem; color: var(--navy); margin-bottom: 24px; font-weight: 400;">
+                        The operating system for enterprise brand creative.</h3>
+                    <p class="body-lg" style="margin-bottom: 48px;">It connects tools, centralizes brand truth, and
+                        embeds senior
+                        human judgment into AI-powered workflows.</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+                        <div
+                            style="background: white; border: 1px solid var(--border); padding: 32px; text-align: center;">
+                            <div style="font-size: 1.6rem; color: var(--navy); margin-bottom: 8px;">Connect
+                            </div>
+                            <div style="font-family: var(--mono); font-size: 0.65rem; color: var(--orange);">tools +
+                                workflows</div>
+                        </div>
+                        <div
+                            style="background: white; border: 1px solid var(--border); padding: 32px; text-align: center;">
+                            <div style="font-size: 1.6rem; color: var(--navy); margin-bottom: 8px;">
+                                Centralize</div>
+                            <div style="font-family: var(--mono); font-size: 0.65rem; color: var(--orange);">brand truth
+                            </div>
+                        </div>
+                        <div
+                            style="background: white; border: 1px solid var(--border); padding: 32px; text-align: center;">
+                            <div style="font-size: 1.6rem; color: var(--navy); margin-bottom: 8px;">Govern
+                            </div>
+                            <div style="font-family: var(--mono); font-size: 0.65rem; color: var(--orange);">what ships
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 64px;">
+                        <p class="body-lg" style="color: var(--navy); font-weight: 700; margin-bottom: 12px;">Brand
+                            Grade <span style="font-weight: 400; opacity: 0.6;">= quality vs your best approved
+                                work.</span></p>
+                        <p class="body-lg" style="color: var(--navy); font-weight: 700; margin-bottom: 12px;">Brand
+                            Drift <span style="font-weight: 400; opacity: 0.6;">= deviation from Brand DNA.</span></p>
+                        <p class="body-lg" style="color: var(--navy); font-weight: 700;">Human Intelligence <span
+                                style="font-weight: 400; opacity: 0.6;">= senior judgment embedded as system
+                                logic.</span></p>
+                    </div>
+                </div>
+                <div class="panel" data-reveal>
+                    <div style="color: var(--orange); margin-bottom: 32px;">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <p
+                        style="font-size: 2rem; font-style: italic; color: var(--navy); line-height: 1.35; margin-bottom: 32px;">
+                        "The scarce resource is not content. It is experienced human judgment. BrandStudios.AI scales
+                        that."</p>
+                    <p class="body-lg" style="margin-bottom: 24px;">Machines handle scale and signal. Humans keep
+                        meaning and
+                        accountability in the circuit.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: DEFINITION_03</span><span>03</span></div>
+    </section>
+
+    <!-- Slide 4: OS Diagram -->
+    <section class="slide" style="background: var(--canvas);">
+        <div class="container text-center">
+            <span class="eyebrow" style="justify-content: center;">System Architecture</span>
+            <h2 class="headline">BrandStudios.AI <em>Operating System</em></h2>
+            <p class="body-lg"
+                style="font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 48px;">
+                Brand DNA → Creative Studio → Quality Gates → Human Intelligence → Insight Loop → updates Brand DNA
+            </p>
+
+            <div style="margin: 0 auto; max-width: 900px;" data-reveal>
+                <img src="brand_dna_transparent_v2.png" alt="OS Diagram" style="width: 100%; height: auto;">
+            </div>
+
+            <div class="split mt-80" style="text-align: left; margin-top: 64px;">
+                <p class="body-xl">This is not automation. This is operating infrastructure for enterprise creative. It
+                    is the
+                    system of record for brand judgment.</p>
+                <div>
+                    <h3 style="font-size: 2.2rem; color: var(--navy); margin-bottom: 16px;">One system.
+                        One memory. One evolving intelligence.</h3>
+                    <div
+                        style="border-left: 1px solid var(--orange); padding: 8px 0 8px 24px; font-style: italic; font-size: 1.25rem;">
+                        Automation runs first. Human intelligence governs the system.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: ARCHITECTURE_04</span><span>04</span></div>
+    </section>
+
+    <!-- Slide 5: Capabilities -->
+    <section class="slide">
+        <div class="container">
+            <span class="eyebrow">Operational Capacity</span>
+            <h2 class="headline">What BrandStudios.AI <em>Does</em></h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px;">
+                <div class="panel" data-reveal>
+                    <div style="color: var(--orange); margin-bottom: 24px;"><svg width="32" height="32"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 16v-4M12 8h.01" />
+                        </svg></div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 24px; color: var(--navy);">Centralize
+                    </h3>
+                    <p class="body-lg" style="margin-bottom: 16px; color: var(--navy); font-weight: 700;">Builds your
+                        Brand DNA
+                        from your best approved work</p>
+                    <p style="font-size: 1rem; opacity: 0.7;">Captures patterns in practice — not static guidelines</p>
+                </div>
+                <div class="panel" data-reveal style="transition-delay: 0.1s;">
+                    <div style="color: #10b981; margin-bottom: 24px;"><svg width="32" height="32" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                            <path d="M22 4L12 14.01l-3-3" />
+                        </svg></div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 24px; color: var(--navy);">Govern</h3>
+                    <p class="body-lg" style="margin-bottom: 16px; color: var(--navy); font-weight: 700;">Scores assets
+                        for Brand
+                        Grade and Brand Drift — determining whether they qualify to move forward</p>
+                    <p style="font-size: 1rem; opacity: 0.7;">Routes work through Quality Gates with humans in the loop
+                    </p>
+                </div>
+                <div class="panel" data-reveal style="transition-delay: 0.2s;">
+                    <div style="color: var(--blue); margin-bottom: 24px;"><svg width="32" height="32"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12a9 9 0 11-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                            <path d="M21 3v5h-5" />
+                        </svg></div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 24px; color: var(--navy);">Learn</h3>
+                    <p class="body-lg" style="margin-bottom: 16px; color: var(--navy); font-weight: 700;">Turns
+                        approvals, edits,
+                        and outcomes into learning through the Insight Loop</p>
+                    <p style="font-size: 1rem; opacity: 0.7;">Reduces drift over time by compounding human judgment</p>
+                </div>
+            </div>
+            <div style="margin-top: 64px; padding: 32px; border: 1px solid var(--navy); text-align: center;">
+                <p class="body-xl" style="font-weight: 700;">Governance is upstream, not review. Learning compounds
+                    instead of
+                    resetting.</p>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: CAPABILITIES_05</span><span>05</span></div>
+    </section>
+
+    <!-- Slide 6: Brand Fidelity -->
+    <section class="slide" style="background: var(--canvas-subtle);">
+        <div class="container">
+            <div class="split">
+                <div data-reveal>
+                    <span class="eyebrow">Diagnostic Measurement</span>
+                    <h2 class="headline"><em>Brand Fidelity</em></h2>
+                    <p class="body-xl" style="margin-bottom: 32px;">Brand Fidelity answers a simple question: can the
+                        brand scale
+                        without losing its identity — and without creating governance bottlenecks?</p>
+                    <p class="body-lg" style="margin-bottom: 40px;">Every asset is evaluated against the brand's best
+                        approved
+                        work. The platform measures quality, detects drift, and routes the right work to the right
+                        humans.</p>
+
+                    <div style="display: grid; gap: 16px;">
+                        <p class="body-lg"><strong style="color: var(--orange)">Brand Grade</strong> = quality vs your
+                            best approved
+                            work</p>
+                        <p class="body-lg"><strong style="color: var(--orange)">Brand Drift</strong> = deviation from
+                            Brand DNA</p>
+                        <p class="body-lg"><strong style="color: var(--orange)">Brand Fidelity</strong> = Grade balanced
+                            against
+                            Drift — with human judgment where it matters</p>
+                    </div>
+                    <p class="body-lg" style="margin-top: 40px; color: var(--text-light); font-style: italic;">This is
+                        how you
+                        prevent "looks on-brand" work from turning into reputational risk at scale.</p>
+                </div>
+                <div class="fidelity-os" data-reveal>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px;">
+                        <div>
+                            <div
+                                style="font-family: var(--mono); font-size: 0.7rem; color: #34d399; letter-spacing: 0.1em;">
+                                FIDELITY_SCORE_SUMMARY</div>
+                            <div style="font-size: 0.6rem; opacity: 0.4;">ASSET EVALUATION SNAPSHOT</div>
+                        </div>
+                        <div style="font-size: 4.5rem; color: #34d399; line-height: 1;">92.14%</div>
+                    </div>
+
+                    <div class="fidelity-row"><span>Brand Similarity</span>
+                        <div class="fidelity-bar-bg">
+                            <div class="fidelity-fill" style="width: 100%;"></div>
+                        </div><span style="color: #34d399; text-align: right;">✓ Strong</span>
+                    </div>
+                    <div class="fidelity-row"><span>Color Alignment</span>
+                        <div class="fidelity-bar-bg">
+                            <div class="fidelity-fill" style="width: 97%;"></div>
+                        </div><span style="color: #34d399; text-align: right;">✓ Strong</span>
+                    </div>
+                    <div class="fidelity-row"><span>Visual Consistency</span>
+                        <div class="fidelity-bar-bg">
+                            <div class="fidelity-fill" style="width: 100%;"></div>
+                        </div><span style="color: #34d399; text-align: right;">✓ Strong</span>
+                    </div>
+                    <div class="fidelity-row"><span>Composition</span>
+                        <div class="fidelity-bar-bg">
+                            <div class="fidelity-fill warn" style="width: 50%;"></div>
+                        </div><span style="color: #f59e0b; text-align: right;">⚠ Review</span>
+                    </div>
+                    <div class="fidelity-row" style="border: none;"><span>Quality Checks</span>
+                        <div class="fidelity-bar-bg">
+                            <div class="fidelity-fill" style="width: 100%;"></div>
+                        </div><span style="color: #34d399; text-align: right;">✓ Clean</span>
+                    </div>
+
+                    <div
+                        style="margin-top: 40px; padding: 20px; background: rgba(52, 211, 153, 0.1); border: 1px solid #34d399; color: #34d399; font-family: var(--mono); font-size: 0.85rem; text-align: center; font-weight: 700;">
+                        PASS — AUTO-APPROVED AT 92.14%
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: FIDELITY_06</span><span>06</span></div>
+    </section>
+
+    <!-- Slide 7: Pillars -->
+    <section class="slide">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <span class="eyebrow" style="justify-content: center;">Living Intelligence</span>
+                <h2 class="headline">How BrandStudios.AI Works<br><em>One Living Intelligence</em></h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border);">
+                <div class="panel" style="padding: 32px; border: none; background: white;" data-reveal>
+                    <div
+                        style="font-family: var(--mono); color: var(--orange); margin-bottom: 16px; font-size: 0.75rem;">
+                        01</div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 16px; color: var(--navy);">Brand
+                        Memory</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Your brand's living truth — captured as Brand DNA,
+                        strengthened by
+                        use.</p>
+                </div>
+                <div class="panel" style="padding: 32px; border: none; background: white;" data-reveal
+                    style="transition-delay: 0.1s;">
+                    <div
+                        style="font-family: var(--mono); color: var(--orange); margin-bottom: 16px; font-size: 0.75rem;">
+                        02</div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 16px; color: var(--navy);">Creative
+                        Studio</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">A connected environment where AI accelerates and humans
+                        decide.
+                    </p>
+                </div>
+                <div class="panel" style="padding: 32px; border: none; background: white;" data-reveal
+                    style="transition-delay: 0.2s;">
+                    <div
+                        style="font-family: var(--mono); color: var(--orange); margin-bottom: 16px; font-size: 0.75rem;">
+                        03</div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 16px; color: var(--navy);">Quality
+                        Gate</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Moves work forward when it meets thresholds and
+                        acceptable drift.
+                    </p>
+                </div>
+                <div class="panel" style="padding: 32px; border: none; background: white;" data-reveal
+                    style="transition-delay: 0.3s;">
+                    <div
+                        style="font-family: var(--mono); color: var(--orange); margin-bottom: 16px; font-size: 0.75rem;">
+                        04</div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 16px; color: var(--navy);">Human
+                        Intelligence</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Senior human judgment embedded as system logic.
+                        Decisions don't
+                        just approve work. They train the system.</p>
+                </div>
+                <div class="panel" style="padding: 32px; border: none; background: white;" data-reveal
+                    style="transition-delay: 0.4s;">
+                    <div
+                        style="font-family: var(--mono); color: var(--orange); margin-bottom: 16px; font-size: 0.75rem;">
+                        05</div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 16px; color: var(--navy);">Insight
+                        Loop</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Turns outcomes into learning. Raises the baseline each
+                        cycle.</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 64px; font-size: 1.75rem; font-weight: 400; color: var(--navy);">
+                Identity → Create → Measure → Learn → Identity.<br>
+                <span style="font-size: 1.2rem; color: var(--text-light); font-style: italic;">The system gets sharper
+                    because
+                    people stay in it.</span>
+            </p>
+        </div>
+        <div class="slide-footer"><span>ID: WORKFLOW_07</span><span>07</span></div>
+    </section>
+
+    <!-- Slide 8: Comparison Matrix -->
+    <section class="slide">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 64px;">
+                <h2 class="headline" style="max-width: 900px; margin: 0 auto 32px;"><em>Yes, we create assets. And we
+                        govern
+                        everything that ships.</em></h2>
+                <p class="body-xl" style="max-width: 800px; margin: 0 auto; color: var(--text-light);">Tools generate
+                    output.
+                    BrandStudios governs decisions and consistency across teams, agencies, and markets.</p>
+            </div>
+
+            <div class="dark-panel" style="margin-bottom: 80px;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 24px;">
+                    <div>
+                        <span class="status-tag" style="color: var(--orange); border-color: var(--orange);">System
+                            Orchestration</span>
+                        <h3 style="font-size: 2.2rem; margin-top: 16px;">The Human Intelligence Operating
+                            Layer</h3>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
+                    <div>
+                        <h5
+                            style="color: var(--blue); font-family: var(--mono); font-size: 0.7rem; margin-bottom: 12px;">
+                            BRAND DNA
+                        </h5>
+                        <p style="font-size: 0.95rem; opacity: 0.8;">Learns from your best approved work</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #888; font-family: var(--mono); font-size: 0.7rem; margin-bottom: 12px;">
+                            QUALITY GATES
+                        </h5>
+                        <p style="font-size: 0.95rem; opacity: 0.8;">Brand Grade and Drift scoring on every asset</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #10b981; font-family: var(--mono); font-size: 0.7rem; margin-bottom: 12px;">
+                            HUMAN INTEL
+                        </h5>
+                        <p style="font-size: 0.95rem; opacity: 0.8;">Judgment in the loop, compounding</p>
+                    </div>
+                    <div>
+                        <h5
+                            style="color: var(--coral); font-family: var(--mono); font-size: 0.7rem; margin-bottom: 12px;">
+                            TOOL
+                            AGNOSTIC</h5>
+                        <p style="font-size: 0.95rem; opacity: 0.8;">Connects and governs output from any AI tool</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="matrix">
+                <div class="matrix-row">
+                    <div class="matrix-header">Attribute</div>
+                    <div class="matrix-header" style="background: var(--canvas-subtle);">
+                        <div
+                            style="font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--text-secondary); margin-bottom: 8px;">
+                            AI-POWERED TOOLS</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: var(--navy); margin-bottom: 4px;">AI
+                            Creative Tools
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">Generate
+                            assets faster
+                        </div>
+                        <div class="matrix-tags">
+                            <span class="matrix-tag">Adobe GenStudio</span>
+                            <span class="matrix-tag">Jasper</span>
+                            <span class="matrix-tag">Canva</span>
+                            <span class="matrix-tag">Midjourney</span>
+                            <span class="matrix-tag">ChatGPT</span>
+                        </div>
+                    </div>
+                    <div class="matrix-header" style="background: var(--navy); color: white;">
+                        <div
+                            style="font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; opacity: 0.5; margin-bottom: 8px;">
+                            OPERATING SYSTEM</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 4px;">BrandStudios.AI</div>
+                        <div style="font-size: 0.85rem; opacity: 0.8;">Create, govern, and learn at scale</div>
+                    </div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell comp-label"
+                        style="font-family: var(--mono); font-size: 0.7rem; opacity: 0.5;">COPY
+                    </div>
+                    <div class="matrix-cell" style="background: var(--canvas-subtle);"><span
+                            class="matrix-check">✓</span>
+                        AI-generated text and headlines</div>
+                    <div class="matrix-cell os"><span class="matrix-check">✓</span> Copy governed by Brand DNA and voice
+                    </div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell comp-label"
+                        style="font-family: var(--mono); font-size: 0.7rem; opacity: 0.5;">IMAGES
+                    </div>
+                    <div class="matrix-cell" style="background: var(--canvas-subtle);"><span
+                            class="matrix-check">✓</span>
+                        AI-generated visuals</div>
+                    <div class="matrix-cell os"><span class="matrix-check">✓</span> Images scored for Brand Grade</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell comp-label"
+                        style="font-family: var(--mono); font-size: 0.7rem; opacity: 0.5;">VIDEO
+                    </div>
+                    <div class="matrix-cell" style="background: var(--canvas-subtle);"><span
+                            class="matrix-check">✓</span>
+                        AI-assisted video creation</div>
+                    <div class="matrix-cell os"><span class="matrix-check">✓</span> Video governed by brand standards
+                    </div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell comp-label"
+                        style="font-family: var(--mono); font-size: 0.7rem; opacity: 0.5;">
+                        CAMPAIGNS</div>
+                    <div class="matrix-cell" style="background: var(--canvas-subtle);"><span
+                            class="matrix-check">✓</span>
+                        Asset-by-asset production</div>
+                    <div class="matrix-cell os"><span class="matrix-check">✓</span> End-to-end campaign systems</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell comp-label"
+                        style="font-family: var(--mono); font-size: 0.7rem; opacity: 0.5;">SCALE
+                    </div>
+                    <div class="matrix-cell" style="background: var(--canvas-subtle);"><span
+                            class="matrix-check">✓</span> More
+                        assets, faster</div>
+                    <div class="matrix-cell os"><span class="matrix-check">✓</span> Scale without drift or governance
+                        drag</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell comp-label"
+                        style="font-family: var(--mono); font-size: 0.7rem; opacity: 0.5;">MEMORY
+                    </div>
+                    <div class="matrix-cell" style="background: #fafaf8;">Session-based, resets each project</div>
+                    <div class="matrix-cell os"><span class="matrix-check">✓</span> Persistent Brand Memory, 1,200+
+                        attributes
+                    </div>
+                </div>
+                <div class="matrix-row" style="border: none;">
+                    <div class="matrix-cell comp-label"
+                        style="font-family: var(--mono); font-size: 0.7rem; opacity: 0.5;">
+                        LEARNING</div>
+                    <div class="matrix-cell" style="background: #fafaf8;">Starts over every project</div>
+                    <div class="matrix-cell os"><span class="matrix-check">✓</span> Every approval makes the system
+                        smarter</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: COMPARISON_08</span><span>08</span></div>
+    </section>
+
+    <!-- Slide 9: Integration Layer (Restored Exact Copy) -->
+    <section class="slide">
+        <div class="container">
+            <div class="split">
+                <div data-reveal>
+                    <span class="eyebrow">Integration Orchestration</span>
+                    <h2 class="headline">Tool-Agnostic<br><em>Operating Layer</em></h2>
+                    <p class="body-xl" style="font-weight: 700; margin-bottom: 24px;">Your stack stays. The operating
+                        system sits
+                        above it.</p>
+                    <p class="body-lg" style="margin-bottom: 24px;">Enterprises already run on a mix of internal teams,
+                        agencies,
+                        and global toolchains. BrandStudios.AI does not replace that reality. It connects it.</p>
+                    <p class="body-lg" style="margin-bottom: 40px;">BrandStudios.AI centralizes brand truth once, then
+                        applies it
+                        everywhere: every market, every channel, every vendor, every tool.</p>
+
+                    <div
+                        style="font-family: var(--mono); font-size: 0.7rem; color: var(--orange); margin-bottom: 24px;">
+                        WHAT
+                        CHANGES IN PRACTICE:</div>
+                    <ul style="list-style: none; display: grid; gap: 20px;">
+                        <li style="display: flex; gap: 16px; font-weight: 700;"><span
+                                style="color: var(--orange);">—</span> Higher
+                            auto-approval rates at Brand Grade thresholds</li>
+                        <li style="display: flex; gap: 16px; font-weight: 700;"><span
+                                style="color: var(--orange);">—</span> Fewer
+                            revisions without lowering standards</li>
+                        <li style="display: flex; gap: 16px; font-weight: 700;"><span
+                                style="color: var(--orange);">—</span> Less
+                            drag
+                            across teams, regions, and agencies</li>
+                        <li style="display: flex; gap: 16px; font-weight: 700;"><span
+                                style="color: var(--orange);">—</span>
+                            Performance becomes learning, not debate</li>
+                    </ul>
+                </div>
+                <div class="orchestration-hub" data-reveal>
+                    <div class="hub-master">
+                        <h3>BrandStudios.AI</h3>
+                        <p>Operating Layer</p>
+                    </div>
+                    <div class="hub-grid">
+                        <div class="hub-item">
+                            <h5>Image Models</h5>
+                            <p>Midjourney • Firefly • DALL·E</p>
+                        </div>
+                        <div class="hub-item">
+                            <h5>Video & Audio</h5>
+                            <p>Runway • Descript • ElevenLabs</p>
+                        </div>
+                        <div class="hub-item">
+                            <h5>Design Tools</h5>
+                            <p>Figma • Canva</p>
+                        </div>
+                        <div class="hub-item">
+                            <h5>LLMs</h5>
+                            <p>ChatGPT • Claude • Gemini</p>
+                        </div>
+                        <div class="hub-item">
+                            <h5>Automation</h5>
+                            <p>Copy.ai • Jasper</p>
+                        </div>
+                        <div class="hub-item channel-node">
+                            <h5>Output Channels</h5>
+                            <p>Social • Email • Ads • Web</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: INTEGRATION_09</span><span>09</span></div>
+    </section>
+
+    <!-- Slide 10: Outcomes -->
+    <section class="slide" style="background: var(--canvas);">
+        <div class="container">
+            <span class="eyebrow">Performance Signals</span>
+            <h2 class="headline"><em>Enterprise</em> Outcomes</h2>
+            <p class="body-xl" style="margin-bottom: 64px;">When you centralize brand truth and embed human judgment
+                into the
+                workflow, scale stops creating chaos.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+                <div style="border-top: 4px solid var(--orange); padding: 48px; background: #fafaf8;" data-reveal>
+                    <h5
+                        style="font-family: var(--mono); font-size: 0.65rem; color: var(--text-light); margin-bottom: 32px;">
+                        SCALED CONSUMER BRAND</h5>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 8px;">
+                        <span>Cycle time</span><span style="color: #10b981; font-weight: 700;">↓ 40%</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 8px;">
+                        <span>ROAS</span><span style="color: #10b981; font-weight: 700;">↑ 18%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px;"><span>Governance
+                            issues</span><span style="color: #10b981; font-weight: 700;">↓ 70%</span></div>
+                    <p style="margin-top: 32px; font-size: 0.75rem; color: var(--text-light); font-style: italic;">Early
+                        signals
+                        observed in real workflows.</p>
+                </div>
+                <div style="border-top: 4px solid #10b981; padding: 48px; background: #fafaf8;" data-reveal
+                    style="transition-delay: 0.1s;">
+                    <h5
+                        style="font-family: var(--mono); font-size: 0.65rem; color: var(--text-light); margin-bottom: 32px;">
+                        GLOBAL RETAIL NETWORK</h5>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 8px;">
+                        <span>Localized assets</span><span style="color: #10b981; font-weight: 700;">↑ 320%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;"><span>Turnaround</span><span
+                            style="color: #10b981; font-weight: 700;">↓ 65%</span></div>
+                    <p style="margin-top: 32px; font-size: 0.75rem; color: var(--text-light); font-style: italic;">Early
+                        signals
+                        observed in real workflows.</p>
+                </div>
+                <div style="border-top: 4px solid var(--blue); padding: 48px; background: #fafaf8;" data-reveal
+                    style="transition-delay: 0.2s;">
+                    <h5
+                        style="font-family: var(--mono); font-size: 0.65rem; color: var(--text-light); margin-bottom: 32px;">
+                        REGULATED INDUSTRY</h5>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 8px;">
+                        <span>Approvals</span><span style="color: #10b981; font-weight: 700;">5d → 6h</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;"><span>Compliant output</span><span
+                            style="color: #10b981; font-weight: 700;">↑ 230%</span></div>
+                    <p style="margin-top: 32px; font-size: 0.75rem; color: var(--text-light); font-style: italic;">Early
+                        signals
+                        observed in real workflows.</p>
+                </div>
+            </div>
+            <p style="font-size: 1.75rem; text-align: center; margin-top: 64px; color: var(--navy);">
+                The principle holds: scale improves when the system learns from people.</p>
+        </div>
+        <div class="slide-footer"><span>ID: PERFORMANCE_10</span><span>10</span></div>
+    </section>
+
+    <!-- Slide 11: Timing (Every word restored) -->
+    <section class="slide">
+        <div class="container text-center">
+            <span class="eyebrow" style="justify-content: center;">Market Imperative</span>
+            <h2 class="headline">The Next Layer</h2>
+            <p class="body-xl max-w-800" style="margin: 48px auto;">The market will ship more generation and more
+                automation.
+            </p>
+            <p class="body-xl max-w-800" style="margin: 0 auto 48px;">Enterprises will win with systems that centralize
+                truth
+                and learn from judgment.</p>
+
+            <div
+                style="background: var(--navy); color: white; padding: 80px; display: inline-block; margin-bottom: 64px; border-radius: 4px;">
+                <p style="font-size: 2.4rem; line-height: 1.25;">Generators increase
+                    output.<br>BrandStudios.AI increases understanding.</p>
+            </div>
+
+            <p style="font-size: 2rem; margin-top: 48px;">Tools will multiply. Operating systems
+                will decide.</p>
+
+            <div
+                style="margin-top: 64px; padding: 40px; border: 1px solid var(--border); max-width: 900px; margin-left: auto; margin-right: auto; background: white;">
+                <p class="body-xl" style="font-weight: 700;">Waiting is not neutral. Every delay compounds dilution and
+                    deepens
+                    dependency on closed systems.</p>
+            </div>
+        </div>
+        <div class="slide-footer"><span>ID: IMPERATIVE_11</span><span>11</span></div>
+    </section>
+
+    <!-- Slide 12: Closing -->
+    <section class="slide" style="background: var(--canvas);">
+        <div class="container text-center">
+            <p class="body-lg" style="margin-bottom: 32px; font-weight: 500;">If Brand Grade must hold at scale, the
+                system
+                must govern it — and learn from people.</p>
+            <h2 class="display">Human Intelligence,<br><em>Amplified.</em></h2>
+            <p class="body-xl mt-80"
+                style="max-width: 900px; margin: 64px auto; color: var(--text-light); line-height: 1.8;">
+                BrandStudios.AI is how enterprises scale human creativity and judgment without flattening either. It is
+                not just
+                a system. It is how human and machine intelligence are meant to work together.
+            </p>
+            <div style="margin-top: 80px;">
+                <div class="logo" style="font-size: 3.5rem;">BrandStudios<span>.AI</span></div>
+                <p
+                    style="font-family: var(--mono); font-size: 0.75rem; color: var(--orange); margin-top: 24px; letter-spacing: 0.2em; font-weight: 700;">
+                    REQUEST AN ENTERPRISE WALKTHROUGH</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>© 2026 BRANDSTUDIOS.AI — CONFIDENTIAL</span>
+            <span>ENTERPRISE PLATFORM OVERVIEW</span>
+        </div>
+    </section>
+
+    <script>
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
